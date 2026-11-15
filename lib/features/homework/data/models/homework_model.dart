@@ -1,4 +1,5 @@
 import '../../domain/entities/homework.dart';
+import '../../domain/entities/homework_file.dart';
 import '../../domain/entities/homework_status_info.dart';
 import '../../domain/entities/homework_submission.dart';
 
@@ -15,7 +16,7 @@ class HomeworkModel extends Homework {
     super.evaluationDate,
     super.createdAt,
     super.archiveAt,
-    super.documentUrl,
+    super.files,
     super.classId,
     super.subjectId,
     super.submission,
@@ -45,7 +46,7 @@ class HomeworkModel extends Homework {
       evaluationDate: _asDate(json['evaluation_date']),
       createdAt: _asDate(json['created_at']),
       archiveAt: _asDate(json['archive_at']),
-      documentUrl: _asString(json['document']),
+      files: _asFiles(json['documents'], json['document']),
       classId: _asNullableInt(json['class_id']),
       subjectId: _asNullableInt(json['subject_id']),
       submission: _asSubmission(json['submission']),
@@ -89,6 +90,21 @@ class HomeworkModel extends Homework {
       return null;
     }
     return 0xFF000000 | int.parse(text.substring(1), radix: 16);
+  }
+
+  /// `documents` is every file, `[{url, name, size}]`; `document` is only the
+  /// first one's URL, and all a server older than 16.10.2026 sends.
+  static List<HomeworkFile> _asFiles(dynamic documents, dynamic document) {
+    final files = <HomeworkFile>[
+      if (documents is List)
+        for (final entry in documents.whereType<Map>())
+          if (_asString(entry['url']) case final url?)
+            HomeworkFile(url: url, name: _asString(entry['name'])),
+    ];
+    if (files.isNotEmpty) return files;
+
+    final url = _asString(document);
+    return url == null ? const [] : [HomeworkFile(url: url)];
   }
 
   /// `submission` is `null` until the work is handed in, then an object.

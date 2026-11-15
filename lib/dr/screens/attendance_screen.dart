@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -90,7 +92,8 @@ class _BodyState extends State<_Body> {
   /// The rate follows the website (QƏRAR-07): (P + L) ÷ (P + L + A + E) — an
   /// excused lesson counts as missed, but is not an absence on the card.
   ({int present, int absent, int late, int rate}) _monthStats(
-      List<AttendanceRecord> records) {
+    List<AttendanceRecord> records,
+  ) {
     var present = 0, absent = 0, late = 0, excused = 0;
     for (final r in records.where(_inVisibleMonth)) {
       if (r.isExcused) {
@@ -115,8 +118,9 @@ class _BodyState extends State<_Body> {
       final isCurrentMonth =
           month.year == today.year && month.month == today.month;
       // Back on the current month -> today; a past month -> its 1st.
-      _selectedDay =
-      isCurrentMonth ? today : DateTime(month.year, month.month, 1);
+      _selectedDay = isCurrentMonth
+          ? today
+          : DateTime(month.year, month.month, 1);
     });
   }
 
@@ -151,13 +155,21 @@ class _BodyState extends State<_Body> {
         Row(
           children: [
             Expanded(
-              child: _stat(context, '${stats.rate}%',
-                  context.l10n.attendanceRate, context.dr.accent),
+              child: _stat(
+                context,
+                '${stats.rate}%',
+                context.l10n.attendanceRate,
+                context.dr.accent,
+              ),
             ),
             const SizedBox(width: 15),
             Expanded(
-              child: _stat(context, '${stats.absent}',
-                  context.l10n.attendanceAbsent, DrColors.red),
+              child: _stat(
+                context,
+                '${stats.absent}',
+                context.l10n.attendanceAbsent,
+                DrColors.red,
+              ),
             ),
           ],
         ),
@@ -165,13 +177,21 @@ class _BodyState extends State<_Body> {
         Row(
           children: [
             Expanded(
-              child: _stat(context, '${stats.present}',
-                  context.l10n.attendancePresent, context.dr.accent),
+              child: _stat(
+                context,
+                '${stats.present}',
+                context.l10n.attendancePresent,
+                context.dr.accent,
+              ),
             ),
             const SizedBox(width: 15),
             Expanded(
-              child: _stat(context, '${stats.late}',
-                  context.l10n.attendanceLate, DrColors.teal),
+              child: _stat(
+                context,
+                '${stats.late}',
+                context.l10n.attendanceLate,
+                DrColors.teal,
+              ),
             ),
           ],
         ),
@@ -196,8 +216,11 @@ class _BodyState extends State<_Body> {
           DrListCard(
             children: [
               for (var i = 0; i < dayRecords.length; i++)
-                _log(context, dayRecords[i],
-                    divider: i != dayRecords.length - 1),
+                _log(
+                  context,
+                  dayRecords[i],
+                  divider: i != dayRecords.length - 1,
+                ),
             ],
           ),
       ],
@@ -208,12 +231,19 @@ class _BodyState extends State<_Body> {
     return DrCard(
       child: Column(
         children: [
-          Text(value,
-              style: TextStyle(
-                  fontSize: 28, fontWeight: FontWeight.w700, color: color)),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 28,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
           const SizedBox(height: 5),
-          Text(label.toUpperCase(),
-              style: TextStyle(fontSize: 11, color: context.dr.textMuted)),
+          Text(
+            label.toUpperCase(),
+            style: TextStyle(fontSize: 11, color: context.dr.textMuted),
+          ),
         ],
       ),
     );
@@ -222,8 +252,11 @@ class _BodyState extends State<_Body> {
   /// One lesson: its time, the subject with the teacher under it, and the
   /// status as a tinted pill. No date — the section header above names the
   /// day — and no separate dot, which said the same as the pill.
-  Widget _log(BuildContext context, AttendanceRecord record,
-      {bool divider = true}) {
+  Widget _log(
+    BuildContext context,
+    AttendanceRecord record, {
+    bool divider = true,
+  }) {
     final tag = _statusTag(context, record);
 
     return DrTransactionTile(
@@ -251,7 +284,10 @@ class _BodyState extends State<_Body> {
   /// gəlmə saatı 09:45», QƏRAR-114), or an absence that was a lesson in
   /// another group at the same time. Nothing otherwise.
   Widget? _detail(
-      BuildContext context, AttendanceRecord record, _StatusTag tag) {
+    BuildContext context,
+    AttendanceRecord record,
+    _StatusTag tag,
+  ) {
     final l10n = context.l10n;
     String? text;
     if (record.isLate && record.lateAt != null) {
@@ -290,6 +326,7 @@ class _PermissionNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final l10nLocale = Localizations.localeOf(context).languageCode;
     // The range as the school entered it — weekend days inside it included,
     // as the parent asked for it; its school days only if the server left the
     // ends out (`dates` is never empty, see the model).
@@ -301,7 +338,9 @@ class _PermissionNote extends StatelessWidget {
     final time = permission.time;
 
     final text = [
-      oneDay ? l10n.attendancePermitDay(dates) : l10n.attendancePermitRange(dates),
+      oneDay
+          ? l10n.attendancePermitDay(dates)
+          : l10n.attendancePermitRange(dates),
       // A leave or arrive without a time reads as the whole day — the
       // server's rule too.
       if (permission.kind == 'leave' && time != null)
@@ -319,17 +358,41 @@ class _PermissionNote extends StatelessWidget {
       ),
       child: Row(
         children: [
-          const Icon(Icons.event_available_rounded,
-              size: 22, color: DrColors.blue),
+          const Icon(
+            Icons.event_available_rounded,
+            size: 22,
+            color: DrColors.blue,
+          ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(
-              text,
-              style: TextStyle(
-                fontSize: 14,
-                fontWeight: FontWeight.w600,
-                color: context.dr.textMain,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  text,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: context.dr.textMain,
+                  ),
+                ),
+                SizedBox(height: 3),
+                Text(
+                  // ignore: unrelated_type_equality_checks
+                  l10nLocale == 'en'
+                      ? permission.note_en
+                      // ignore: unrelated_type_equality_checks
+                      : l10nLocale == 'ru'
+                      ? permission.note_ru
+                      : permission.note,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w500,
+                    fontStyle: FontStyle.italic,
+                    color: context.dr.textMain,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -465,8 +528,11 @@ class _ExcuseNoteSheet extends StatelessWidget {
                   color: DrColors.blue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: const Icon(Icons.event_available_rounded,
-                    size: 26, color: DrColors.blue),
+                child: const Icon(
+                  Icons.event_available_rounded,
+                  size: 26,
+                  color: DrColors.blue,
+                ),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -508,7 +574,8 @@ class _ExcuseNoteSheet extends StatelessWidget {
                         color: DrColors.blue.withValues(alpha: 0.08),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                            color: DrColors.blue.withValues(alpha: 0.25)),
+                          color: DrColors.blue.withValues(alpha: 0.25),
+                        ),
                       ),
                       child: SelectableText(
                         note,
@@ -584,13 +651,17 @@ class _Message extends StatelessWidget {
       padding: const EdgeInsets.only(top: 60),
       child: Column(
         children: [
-          Text(text,
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 14, color: context.dr.textMuted)),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style: TextStyle(fontSize: 14, color: context.dr.textMuted),
+          ),
           if (onRetry != null) ...[
             const SizedBox(height: 16),
             TextButton(
-                onPressed: onRetry, child: Text(context.l10n.commonRetry)),
+              onPressed: onRetry,
+              child: Text(context.l10n.commonRetry),
+            ),
           ],
         ],
       ),

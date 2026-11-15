@@ -82,8 +82,6 @@ class AuthUserReloadRequested extends AuthEvent {
   const AuthUserReloadRequested();
 }
 
-
-
 /// User tapped "log out".
 class AuthLogoutRequested extends AuthEvent {
   const AuthLogoutRequested();

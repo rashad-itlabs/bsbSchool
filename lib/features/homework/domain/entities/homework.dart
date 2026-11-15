@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 
+import 'homework_file.dart';
 import 'homework_status_info.dart';
 import 'homework_submission.dart';
 
@@ -37,8 +38,8 @@ class Homework extends Equatable {
   /// Null when there is no usable deadline.
   final DateTime? archiveAt;
 
-  /// Absolute URL of an attached file, when present.
-  final String? documentUrl;
+  /// Every file the teacher attached, in the server's order.
+  final List<HomeworkFile> files;
 
   final int? classId;
   final int? subjectId;
@@ -74,7 +75,7 @@ class Homework extends Equatable {
     this.evaluationDate,
     this.createdAt,
     this.archiveAt,
-    this.documentUrl,
+    this.files = const [],
     this.classId,
     this.subjectId,
     this.submission,
@@ -97,7 +98,7 @@ class Homework extends Equatable {
         evaluationDate,
         createdAt,
         archiveAt,
-        documentUrl,
+        files,
         classId,
         subjectId,
         submission,

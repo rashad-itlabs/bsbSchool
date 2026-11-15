@@ -27,6 +27,12 @@ class AttendancePermission extends Equatable {
   final String label;
   final Map<String, String> labels;
 
+  final String note;
+  // ignore: non_constant_identifier_names
+  final String note_en;
+  // ignore: non_constant_identifier_names
+  final String note_ru;
+
   const AttendancePermission({
     required this.id,
     this.dateFrom,
@@ -36,6 +42,9 @@ class AttendancePermission extends Equatable {
     this.dates = const [],
     this.label = '',
     this.labels = const {},
+    required this.note,
+    required this.note_en,
+    required this.note_ru,
   });
 
   /// The text in [language] (`az` / `en` / `ru`), else the request one.
@@ -43,9 +52,21 @@ class AttendancePermission extends Equatable {
 
   /// Whether [day] (any time of it) is one of [dates].
   bool covers(DateTime day) => dates.any(
-      (d) => d.year == day.year && d.month == day.month && d.day == day.day);
+    (d) => d.year == day.year && d.month == day.month && d.day == day.day,
+  );
 
   @override
-  List<Object?> get props =>
-      [id, dateFrom, dateTo, kind, time, dates, label, labels];
+  List<Object?> get props => [
+    id,
+    dateFrom,
+    dateTo,
+    kind,
+    time,
+    dates,
+    label,
+    labels,
+    note,
+    note_en,
+    note_ru,
+  ];
 }

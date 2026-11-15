@@ -12,8 +12,8 @@ import '../../core/l10n/l10n.dart';
 
 /// Full view of a single homework, reached by tapping a card on the list.
 /// Shows the whole description (its links tappable, its YouTube videos as
-/// cards — [HomeworkDescription]), the key dates, and — when the server
-/// attached a file — a button that opens/downloads it in the browser.
+/// cards — [HomeworkDescription]), the key dates, and a button per attached
+/// file that opens/downloads it in the browser.
 class HomeworkDetailScreen extends StatelessWidget {
   final Homework homework;
 
@@ -107,8 +107,15 @@ class HomeworkDetailScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          if (homework.documentUrl != null)
-            _DownloadButton(url: homework.documentUrl!),
+          for (var i = 0; i < homework.files.length; i++) ...[
+            if (i > 0) const SizedBox(height: 12),
+            _DownloadButton(
+              url: homework.files[i].url,
+              // As on the website: one file gets the generic wording, several
+              // are told apart by their names.
+              label: homework.files.length > 1 ? homework.files[i].name : null,
+            ),
+          ],
           const SizedBox(height: 20),
         ],
       ),

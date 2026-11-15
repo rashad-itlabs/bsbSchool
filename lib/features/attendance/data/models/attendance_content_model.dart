@@ -18,19 +18,22 @@ class AttendanceContentModel extends AttendanceContent {
     final raw = json['data'];
     final records = raw is List
         ? raw
-            .whereType<Map>()
-            .map((e) =>
-                AttendanceRecordModel.fromJson(Map<String, dynamic>.from(e)))
-            .toList()
+              .whereType<Map>()
+              .map(
+                (e) => AttendanceRecordModel.fromJson(
+                  Map<String, dynamic>.from(e),
+                ),
+              )
+              .toList()
         : <AttendanceRecordModel>[];
 
     final perms = json['permissions'];
     final permissions = perms is List
         ? perms
-            .whereType<Map>()
-            .map((e) => _permission(Map<String, dynamic>.from(e)))
-            .whereType<AttendancePermission>()
-            .toList()
+              .whereType<Map>()
+              .map((e) => _permission(Map<String, dynamic>.from(e)))
+              .whereType<AttendancePermission>()
+              .toList()
         : <AttendancePermission>[];
 
     final summary = json['summary'];
@@ -72,6 +75,9 @@ class AttendanceContentModel extends AttendanceContent {
           for (final e in labels.entries)
             if (_text(e.value) != null) e.key.toString(): _text(e.value)!,
       },
+      note: _text(json['note']) ?? '',
+      note_en: _text(json['note_en']) ?? '',
+      note_ru: _text(json['note_ru']) ?? '',
     );
   }
 

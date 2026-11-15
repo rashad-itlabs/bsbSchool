@@ -205,22 +205,31 @@ class DrPrimaryButton extends StatelessWidget {
                     ),
                   ),
                 )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      label,
-                      style: const TextStyle(
-                        color: Colors.black,
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
+              : Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      // A long label (a file name) wraps instead of overflowing.
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(
+                            color: Colors.black,
+                            fontSize: 17,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
                       ),
-                    ),
-                    if (trailingIcon != null) ...[
-                      const SizedBox(width: 12),
-                      Icon(trailingIcon, color: Colors.black, size: 20),
+                      if (trailingIcon != null) ...[
+                        const SizedBox(width: 12),
+                        Icon(trailingIcon, color: Colors.black, size: 20),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
         ),
       ),
