@@ -23,6 +23,24 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String get debtLockedTitle =>
+      'The account is closed due to an outstanding balance';
+
+  @override
+  String get debtLockedText =>
+      'Because of an outstanding tuition balance, the app sections are closed. Please contact the school for details.';
+
+  @override
+  String get debtLockedWebHint =>
+      'You can pay the tuition on online.bsb.edu.az, in the parent account.';
+
+  @override
+  String get debtLockedSwitch => 'Switch to another child:';
+
+  @override
+  String get debtLockedRefresh => 'Refresh';
+
+  @override
   String get close => 'Close';
 
   @override

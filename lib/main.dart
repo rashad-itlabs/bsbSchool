@@ -8,6 +8,7 @@ import 'core/l10n/l10n.dart';
 import 'core/l10n/locale_controller.dart';
 import 'core/push/push_service.dart';
 import 'dr/widgets/child_blocked_gate.dart';
+import 'dr/widgets/debt_lock_gate.dart';
 import 'features/app_update/presentation/cubit/app_update_cubit.dart';
 import 'features/app_update/presentation/widgets/update_gate.dart';
 import 'features/auth/presentation/bloc/auth_bloc.dart';
@@ -128,8 +129,12 @@ class AuthGate extends StatelessWidget {
             final user = state.user;
             if (user?.isTeacher ?? false) return const TeacherShell();
             if (user?.needsChild ?? false) return const AddChildScreen();
+            // Withdrawn child first (its modal wins), then «In Debt» — the
+            // poller keeps both current (`/selectChild` carries `debt_lock`).
             return const _ChildStatusPoller(
-              child: ChildBlockedGate(child: HomeShell()),
+              child: ChildBlockedGate(
+                child: DebtLockGate(child: HomeShell()),
+              ),
             );
           case AuthStatus.unknown:
             return const Scaffold(

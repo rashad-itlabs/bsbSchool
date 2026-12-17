@@ -23,6 +23,23 @@ class AppL10nAz extends AppL10n {
   }
 
   @override
+  String get debtLockedTitle => 'Kabinet borca görə bağlıdır';
+
+  @override
+  String get debtLockedText =>
+      'Təhsil haqqı üzrə borc olduğu üçün tətbiqin bölmələri bağlanıb. Ətraflı məlumat üçün məktəblə əlaqə saxlayın.';
+
+  @override
+  String get debtLockedWebHint =>
+      'Təhsil haqqını online.bsb.edu.az saytında, valideyn kabinetindən ödəyə bilərsiniz.';
+
+  @override
+  String get debtLockedSwitch => 'Başqa övlada keçin:';
+
+  @override
+  String get debtLockedRefresh => 'Yenilə';
+
+  @override
   String get close => 'Bağla';
 
   @override

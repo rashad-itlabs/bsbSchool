@@ -3,6 +3,8 @@ import 'package:flutter/foundation.dart';
 
 import '../storage/token_storage.dart';
 import 'auth_interceptor.dart';
+import 'debt_lock.dart';
+import 'debt_lock_interceptor.dart';
 import 'locale_interceptor.dart';
 
 /// Single configured [Dio] instance shared by every service in the app.
@@ -15,8 +17,11 @@ class ApiClient {
 
   final Dio dio;
 
-  ApiClient(TokenStorage tokenStorage, {void Function()? onUnauthorized})
-    : dio = Dio(
+  ApiClient(
+    TokenStorage tokenStorage, {
+    void Function()? onUnauthorized,
+    DebtLockController? debtLock,
+  }) : dio = Dio(
         BaseOptions(
           baseUrl: baseUrl,
           connectTimeout: const Duration(seconds: 20),
@@ -33,6 +38,10 @@ class ApiClient {
     dio.interceptors.add(LocaleInterceptor());
     dio.interceptors.add(
       AuthInterceptor(tokenStorage, onUnauthorized: onUnauthorized),
+    );
+    // «In Debt» full-screen lock — see [DebtLock].
+    dio.interceptors.add(
+      DebtLockInterceptor(debtLock ?? DebtLockController.instance),
     );
 
     if (kDebugMode) {

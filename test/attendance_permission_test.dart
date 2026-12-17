@@ -169,7 +169,7 @@ void main() {
     });
 
     test('state finds the permission of a day', () {
-      final p = AttendancePermission(id: 1, dates: [_today], label: 'x');
+      final p = AttendancePermission(id: 1, dates: [_today], label: 'x', note: '', note_en: '', note_ru: '');
       final s = AttendanceState(permissions: [p]);
       expect(s.permissionOn(_today.add(const Duration(hours: 9))), p);
       expect(s.permissionOn(_today.add(const Duration(days: 1))), isNull);

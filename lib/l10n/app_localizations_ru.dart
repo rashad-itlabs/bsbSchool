@@ -23,6 +23,23 @@ class AppL10nRu extends AppL10n {
   }
 
   @override
+  String get debtLockedTitle => 'Кабинет закрыт из-за задолженности';
+
+  @override
+  String get debtLockedText =>
+      'Из-за задолженности по оплате обучения разделы приложения закрыты. Подробности — в школе.';
+
+  @override
+  String get debtLockedWebHint =>
+      'Оплатить обучение можно на сайте online.bsb.edu.az, в кабинете родителя.';
+
+  @override
+  String get debtLockedSwitch => 'Переключиться на другого ребёнка:';
+
+  @override
+  String get debtLockedRefresh => 'Обновить';
+
+  @override
   String get close => 'Закрыть';
 
   @override

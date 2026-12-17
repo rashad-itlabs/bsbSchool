@@ -123,6 +123,36 @@ abstract class AppL10n {
   /// **'{name} bloklanıb.'**
   String childBlockedTextNamed(String name);
 
+  /// No description provided for @debtLockedTitle.
+  ///
+  /// In az, this message translates to:
+  /// **'Kabinet borca görə bağlıdır'**
+  String get debtLockedTitle;
+
+  /// No description provided for @debtLockedText.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhsil haqqı üzrə borc olduğu üçün tətbiqin bölmələri bağlanıb. Ətraflı məlumat üçün məktəblə əlaqə saxlayın.'**
+  String get debtLockedText;
+
+  /// No description provided for @debtLockedWebHint.
+  ///
+  /// In az, this message translates to:
+  /// **'Təhsil haqqını online.bsb.edu.az saytında, valideyn kabinetindən ödəyə bilərsiniz.'**
+  String get debtLockedWebHint;
+
+  /// No description provided for @debtLockedSwitch.
+  ///
+  /// In az, this message translates to:
+  /// **'Başqa övlada keçin:'**
+  String get debtLockedSwitch;
+
+  /// No description provided for @debtLockedRefresh.
+  ///
+  /// In az, this message translates to:
+  /// **'Yenilə'**
+  String get debtLockedRefresh;
+
   /// No description provided for @close.
   ///
   /// In az, this message translates to:

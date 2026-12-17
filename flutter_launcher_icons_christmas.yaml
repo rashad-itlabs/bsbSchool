@@ -1,0 +1,28 @@
+# Seasonal launcher icon (Christmas / New Year).
+#
+#   Turn on:   dart run flutter_launcher_icons -f flutter_launcher_icons_christmas.yaml
+#   Turn off:  dart run flutter_launcher_icons        (regenerates from pubspec.yaml)
+#
+# Only the launcher icon changes: the in-app crest (buffet card, receipt PDF)
+# keeps reading assets/appIcon/app_logo_foreground.png.
+#
+# The artwork lives in assets/launcher_icons/, which pubspec does not bundle,
+# so it adds nothing to the app's size.
+#
+# Keep the "_" in this file's name: flutter_launcher_icons treats any
+# flutter_launcher_icons-<name>.yaml as a build flavor and would then ignore
+# pubspec.yaml on every run.
+flutter_launcher_icons:
+  image_path: "assets/launcher_icons/christmas.jpeg"
+
+  android: "ic_launcher"
+  # The artwork is full-bleed, so the background only peeks out while the
+  # launcher animates the foreground. Matches the artwork's edge colour.
+  adaptive_icon_background: "#061533"
+  adaptive_icon_foreground: "assets/launcher_icons/christmas.jpeg"
+  # 14% keeps the gold ring and the ornaments inside Android's circle mask
+  # while the artwork still covers the whole visible icon.
+  adaptive_icon_foreground_inset: 14
+
+  ios: true
+  remove_alpha_ios: true
